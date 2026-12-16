@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Fashion storefront with a full-screen intro that reveals Welcome to FASHION letter by letter, a sticky search bar, sideways product sections for New arrivals, Best sellers, Women, Men and Kids, a sliding section dock, an FAQ with search, pill buttons and dark mode by default. Logo, image and copy slots are placeholders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800;900&family=Noto+Sans+Arabic:wght@400;500;800;900&family=Noto+Sans+Sinhala:wght@400;500;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800;900&family=Noto+Sans+Arabic:wght@400;500;800;900&family=Noto+Sans+Sinhala:wght@400;500;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0a;--fg:#f1f1ee;--mu:#8d8d88;--ln:#2a2a27;--tile:#171716;--pill:#f1f1ee;--pillfg:#0b0b0a;--f:"Inter","Noto Sans Arabic","Noto Sans Sinhala","Helvetica Neue",Helvetica,Arial,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="light"]{--bg:#f3f3f0;--fg:#101010;--mu:#6c6c67;--ln:#d6d6d1;--tile:#e5e5e0;--pill:#101010;--pillfg:#f3f3f0;color-scheme:light}
@@ -37,10 +37,10 @@ h1,h2,h3,p{margin:0}
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .line{display:flex;justify-content:center;white-space:nowrap;line-height:1}
 .welcome{font-weight:500;font-size:clamp(.95rem,min(4.2vw,3.2dvh),1.5rem);letter-spacing:.24em;padding-left:.24em}
-.fashion{font-weight:900;font-size:clamp(2.4rem,min(12vw,15dvh),8.5rem);letter-spacing:-.02em;line-height:.95}
+.fashion{font-weight:900;font-size:clamp(3.2rem,min(17vw,21dvh),12rem);letter-spacing:-.02em;line-height:.95}
 .ch{display:inline-block}
 .sp{display:inline-block;width:.3em}
-.logo-slot{width:min(60vw,300px);height:min(26dvh,200px)}
+.logo-slot{width:min(74vw,440px);height:min(34dvh,320px)}
 .logo-slot img{width:100%;height:100%;object-fit:contain;display:block}
 .it{opacity:0;transform:translateY(45%);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 #intro.in .it{opacity:1;transform:none}
@@ -131,6 +131,7 @@ footer .field{width:260px}
 .lmenu{position:absolute;top:calc(100% + 8px);right:0;z-index:70;display:flex;flex-direction:column;gap:4px;min-width:190px;padding:6px;border:1px solid var(--ln);border-radius:20px;background:var(--bg)}
 .lmenu button{border:0;background:none;color:var(--fg);text-align:start;border-radius:999px;padding:.6rem 1rem;font:inherit;font-size:.9rem;cursor:pointer}
 .lmenu button[aria-current="true"]{background:var(--pill);color:var(--pillfg)}
+.hero-rm{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(3rem,min(8vw,10dvh),5.5rem);line-height:1;letter-spacing:0;margin-bottom:.1rem;color:#d4af37}
 html[lang="ar"] .hero-welcome{letter-spacing:0}
 html[lang="ar"] .hero-body{line-height:1.8}
 </style>
@@ -160,6 +161,7 @@ html[lang="ar"] .hero-body{line-height:1.8}
   <div class="ph hero-bg" data-i="mainph" style="display:none">Main image placeholder</div>
   <div class="hero-copy">
     <p class="hero-welcome" data-i="hw">Welcome to</p>
+    <p class="hero-rm">RM</p>
     <h1 class="hero-h">FASHION</h1>
     <p class="hero-body" data-i="hb">Placeholder text. Describe the collection in one or two lines.</p>
     <div class="row"><a class="pill solid" href="#new" data-i="shop">Shop new arrivals</a><a class="pill" href="#faq" data-i="readfaq">Read the FAQ</a></div>
