@@ -2,4 +2,4 @@ Branding web (Fashion and Style)
 _______________________________
 
 Fashion.RM.web [2026]
-(RM.web)[https://rm-fashion.pages.dev]
+[RM.web](https://rm-fashion.pages.dev)
