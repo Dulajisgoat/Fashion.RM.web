@@ -1,3 +1,4 @@
 Branding web (Fashion and Style)
-——————————————————————————————
-Fashion.RM.web
+_______________________________
+
+Fashion.RM.web [2026]
