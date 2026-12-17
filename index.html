@@ -146,8 +146,22 @@ summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-cont
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-weight:300;font-size:1.3rem;line-height:1;color:var(--mu);transition:transform .5s var(--spring)}
 details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mu);line-height:1.6;margin-top:.8rem;max-width:60ch;animation:rise .5s var(--ease)}
+details p{color:var(--mu);line-height:1.6;margin-top:.8rem;max-width:60ch}
 @keyframes rise{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.ans{overflow:hidden}
+summary{transition:color .35s var(--ease)}
+summary:hover{color:var(--gold)}
+summary:hover::after{color:var(--fg)}
+details.closing summary::after{transform:none}
+/* page transitions */
+@keyframes viewIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(32px) scale(.96)}to{opacity:1;transform:none}}
+#home,#shop{transition:opacity .28s ease,transform .28s ease}
+#home.in,#shop.in{animation:viewIn .8s var(--ease)}
+#shop.in .card{animation:cardIn .9s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 100ms)}
+#shop.in .sec-h,#shop.in .back{animation:viewIn .8s var(--ease) both}
+#home.out,#shop.out{opacity:0;transform:translateY(-14px)}
 
 /* footer */
 footer{margin-top:clamp(4rem,12vh,7rem);border-top:1px solid var(--ln);padding:2.4rem 5vw 3rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;color:var(--mu);font-size:.87rem}
@@ -298,7 +312,7 @@ document.addEventListener('keydown',e=>{
 /* section pages (separate, one per link) */
 function renderShop(k){
   const s=SEC.find(x=>x[0]===k);
-  const cards=[1,2,3,4,5].map(n=>`<article class="card" data-q="${(t(s[1])+' '+t('piece')+' '+n).toLowerCase()}"><div class="imgw"><div class="ph">${t('img')} ${n}</div></div><span class="tag">$000</span><h3>${t('piece')} ${n}</h3></article>`).join('');
+  const cards=[1,2,3,4,5].map(n=>`<article class="card" style="--i:${n}" data-q="${(t(s[1])+' '+t('piece')+' '+n).toLowerCase()}"><div class="imgw"><div class="ph">${t('img')} ${n}</div></div><span class="tag">$000</span><h3>${t('piece')} ${n}</h3></article>`).join('');
   shop.innerHTML=`<section class="sec" id="${k}" aria-label="${t(s[1])}"><a class="pill back" href="#home" data-i="back">Back to home</a><div class="sec-h"><h2>${t(s[1])}</h2><div class="ctrl"><button class="pill" data-d="-1" type="button" aria-label="Previous">‹</button><button class="pill" data-d="1" type="button" aria-label="Next">›</button></div></div><div class="track">${cards}</div><p class="empty" data-i="nores" hidden>${t('nores')}</p></section>`;
   q.value='';filter();
 }
@@ -312,13 +326,28 @@ shop.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)ret
 
 
 /* routing: #new, #best, #women, #men, #kids show section pages; #faq and no hash show home */
+let first=true,swap=0;
 function route(){
   const h=location.hash.slice(1);
   const sec=KEYS.includes(h);
-  home.hidden=sec;shop.hidden=!sec;sfield.hidden=!sec;
-  if(sec){renderShop(h);window.scrollTo({top:0,behavior:'instant'})}
-  else if(h==='faq'){document.getElementById('faq').scrollIntoView({behavior:reduce?'auto':'smooth'})}
-  else{window.scrollTo({top:0,behavior:'instant'})}
+  const cur=home.hidden?shop:home;
+  if(!first&&!sec&&!home.hidden){
+    if(h==='faq')document.getElementById('faq').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    else window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    return;
+  }
+  const show=()=>{
+    home.hidden=sec;shop.hidden=!sec;sfield.hidden=!sec;
+    const next=sec?shop:home;
+    if(sec)renderShop(h);
+    if(!sec&&h==='faq')document.getElementById('faq').scrollIntoView({behavior:'auto'});
+    else window.scrollTo({top:0,behavior:'instant'});
+    next.classList.remove('in','out');void next.offsetWidth;next.classList.add('in');
+  };
+  if(first||reduce){first=false;show();return}
+  const id=++swap;
+  cur.classList.add('out');
+  setTimeout(()=>{if(id!==swap)return;cur.classList.remove('out');show()},280);
 }
 addEventListener('hashchange',()=>{setDrawer(false);route()});
 
@@ -340,6 +369,28 @@ function setLang(l){
   const h=location.hash.slice(1);if(KEYS.includes(h))renderShop(h);
   paint();
 }
+/* faq: fluid open and close */
+$$('#faqlist details').forEach(d=>{
+  const sum=d.querySelector('summary'),p=d.querySelector('p');
+  const w=document.createElement('div');w.className='ans';p.replaceWith(w);w.appendChild(p);
+  const ease='cubic-bezier(.22,1,.36,1)';
+  sum.addEventListener('click',e=>{
+    e.preventDefault();
+    if(reduce){d.open=!d.open;return}
+    if(w._a){w._a.cancel();w._a=null}
+    if(!d.open){
+      d.classList.remove('closing');d.open=true;
+      const h=w.scrollHeight;
+      w._a=w.animate({height:['0px',h+'px'],opacity:[0,1],transform:['translateY(-8px)','none']},{duration:560,easing:ease});
+      w._a.onfinish=()=>{w._a=null};
+    }else{
+      d.classList.add('closing');
+      const h=w.offsetHeight;
+      w._a=w.animate({height:[h+'px','0px'],opacity:[1,0],transform:['none','translateY(-8px)']},{duration:420,easing:ease});
+      w._a.onfinish=()=>{d.open=false;d.classList.remove('closing');w._a=null};
+    }
+  });
+});
 setLang('en');
 route();
 })();
