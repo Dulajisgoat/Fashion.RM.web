@@ -305,6 +305,7 @@ const KEYS=SEC.map(s=>s[0]);
 const burger=$('#burger'),drawer=$('#drawer'),scrim=$('#scrim'),tb=$('#theme'),lb=$('#lang'),panel=$('#panel'),setwrap=$('#setwrap'),q=$('#q'),sfield=$('#sfield'),home=$('#home'),shop=$('#shop'),fq=$('#fq'),fl=$$('#faqlist details'),fn=$('#fnone');
 const gmail=$('#gmail'),toast=$('#toast'),toastT=$('#toastt');
 const EMAIL='rmfashiondevplz@gmail.com';
+const INSTA_URL='https://www.instagram.com/rmfashionweb/';
 
 /* side drawer */
 function setDrawer(open){
@@ -332,7 +333,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){setDrawer(false);setPanel(false)}
 });
 
-/* copy Gmail + centered "Copied" pill */
+/* copy text + centered "Copied" pill */
 async function copyText(s){
   try{
     if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);return true}
@@ -358,20 +359,10 @@ gmail.addEventListener('click',async()=>{
   if(await copyText(EMAIL))showToast();
 });
 
-/* instagram: copy the link, then open the app; fall back to the browser if the app is not installed */
-const INSTA_URL='https://www.instagram.com/rmfashionweb/';
-const INSTA_APP='instagram://user?username=rmfashionweb';
-$('#insta').addEventListener('click',e=>{
-  e.preventDefault();
+/* instagram: copy the link and let the normal https link open it.
+   Instagram's web link opens the app when it is installed and the website otherwise. */
+$('#insta').addEventListener('click',()=>{
   copyText(INSTA_URL).then(ok=>{if(ok)showToast()});
-  let left=false;
-  const onHide=()=>{if(document.hidden)left=true};
-  document.addEventListener('visibilitychange',onHide);
-  location.href=INSTA_APP;
-  setTimeout(()=>{
-    document.removeEventListener('visibilitychange',onHide);
-    if(!left&&!document.hidden)window.open(INSTA_URL,'_blank','noopener');
-  },1400);
 });
 
 /* section pages (separate, one per link) */
