@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RM Fashion - Beyond the Ordinary</title>
-<meta name="claude:search" content="Fashion storefront with a dark-mode default, a full-bleed hero placeholder with a centered FASHION title, a side drawer with bold links, a settings panel for language and appearance, separate pages for New arrivals, Best sellers, Women, Men and Kids, an FAQ with search, a footer with a click-to-copy email icon, and fluid press animations. Logo, image and copy slots are placeholders.">
+<meta name="claude:search" content="Fashion storefront with a dark-mode default, a full-bleed hero placeholder with a centered FASHION title, a side drawer with bold links, a settings panel for language and appearance, separate pages for New arrivals, Best sellers, Women, Men and Kids, an FAQ with search, a footer with a call-us pill and a click-to-copy Gmail icon, and fluid press animations. Logo, image and copy slots are placeholders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;800&family=Noto+Sans+Sinhala:wght@400;500;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -185,6 +185,7 @@ html[lang="ar"] .wordmark,html[lang="ar"] .sec h2,html[lang="ar"] .fh,html[lang=
 /* footer: contact, wordmark and social icons */
 .ft{margin-top:clamp(4rem,12vh,7rem);border-top:1px solid var(--ln);padding:2.5rem 5vw 3rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;color:var(--mu)}
 .ftc{justify-self:start;padding:.9rem 1.4rem;font-size:1rem}
+.ftnum{font-variant-numeric:tabular-nums;letter-spacing:.02em;padding-left:.6rem;border-left:1px solid currentColor;opacity:.85}
 .ftarr{width:16px;height:16px;margin-left:.1rem}
 .ftb{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
 .ftw{font-weight:700;font-size:1.6rem;letter-spacing:.02em;line-height:1;color:var(--fg)}
@@ -270,7 +271,7 @@ html[lang="ar"] .wordmark,html[lang="ar"] .sec h2,html[lang="ar"] .fh,html[lang=
 </main>
 
 <footer class="ft">
-  <a class="pill solid ftc" href="mailto:rmfashiondevplz@gmail.com" data-i="contact">Contact us <svg viewBox="0 0 24 24" aria-hidden="true" class="ftarr"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
+  <a class="pill solid ftc" href="tel:+94743530404" aria-label="Call +94 74 353 0404"><span data-i="contact">Contact us</span><span class="ftnum">+94 74 353 0404</span><svg viewBox="0 0 24 24" aria-hidden="true" class="ftarr"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
   <div class="ftb"><span class="ftw">RM<sup style="font-size:.42em;font-weight:500;margin-left:.15em;vertical-align:top;position:relative;top:.1em">™</sup></span><span class="ftt">BEYOND THE ORDINARY.</span></div>
   <nav class="fts" aria-label="Social">
     <a class="iconbtn" id="gmail" href="mailto:rmfashiondevplz@gmail.com" aria-label="Email rmfashiondevplz@gmail.com (click to copy)" title="rmfashiondevplz@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
@@ -330,7 +331,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){setDrawer(false);setPanel(false)}
 });
 
-/* copy email + centered "Copied" pill */
+/* copy Gmail + centered "Copied" pill */
 async function copyText(s){
   try{
     if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(s);return true}
@@ -351,7 +352,8 @@ function showToast(){
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>toast.classList.remove('show'),1700);
 }
-gmail.addEventListener('click',async()=>{
+gmail.addEventListener('click',async e=>{
+  // keep the mailto link working, and also copy the address
   if(await copyText(EMAIL))showToast();
 });
 
